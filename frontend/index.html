@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vikky Podiyam | Web Developer Portfolio</title>
+  <meta
+    name="description"
+    content="Vikky Podiyam portfolio showcasing web development skills, project experience, education, and contact details."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="pointer-glow" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="brand" href="#home" aria-label="Go to homepage">
+        <span class="brand-mark">V</span>
+        <span class="brand-copy">
+          <strong>Vikky Podiyam</strong>
+          <small>Web Developer Portfolio</small>
+        </span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button
+          class="theme-toggle"
+          type="button"
+          aria-label="Toggle color theme"
+          aria-pressed="false"
+        >
+          <svg class="nav-icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+          <span class="theme-toggle-label">Theme</span>
+          <span class="theme-toggle-state">Dark</span>
+        </button>
+        <button class="command-trigger" type="button" aria-haspopup="dialog" aria-controls="command-palette">
+          <svg class="nav-icon search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          <span>Quick Nav</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <a class="nav-cta" href="#contact">Let's Work</a>
+        <button class="admin-trigger" type="button" aria-haspopup="dialog" aria-controls="admin-panel"><svg class="nav-icon admin-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.6-2.9 8-7 10-4.1-2-7-5.4-7-10V6l7-3Z"></path><path d="m9 12 2 2 4-4"></path></svg><span>Admin</span></button>
+      </div>
+
+      <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+  <section class="admin-panel" id="admin-panel" hidden aria-label="Portfolio admin editor">
+    <button class="admin-panel-backdrop" type="button" data-close-admin aria-label="Close admin editor"></button>
+    <div class="admin-panel-dialog" role="dialog" aria-modal="true" aria-labelledby="admin-panel-title">
+      <div class="admin-panel-heading">
+        <strong id="admin-panel-title">Portfolio Admin</strong>
+        <button class="admin-panel-close" type="button" data-close-admin aria-label="Close admin editor">Close</button>
+      </div>
+      <iframe class="admin-panel-frame" src="/admin.html?embed=1" title="Sign in and edit portfolio details"></iframe>
+    </div>
+  </section>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Vikky Podiyam - Full-Stack Developer</p>
+          <h1>
+            I build full-stack web apps with
+            <span class="rotating-text" data-words="React.js,Node.js,Express.js,MongoDB,JavaScript">React.js</span>
+          </h1>
+          <p class="hero-text">
+            Full-Stack Developer with hands-on experience in HTML, CSS, JavaScript, Node.js, Express.js,
+            MongoDB, and API integration. I build responsive interfaces and database-driven applications,
+            and I am currently learning React.js.
+          </p>
+
+          <div class="hero-note">
+            <span class="note-dot" aria-hidden="true"></span>
+            <span>Press <kbd>Ctrl</kbd> + <kbd>K</kbd> for quick navigation</span>
+          </div>
+
+          <div class="hero-badges">
+            <span>Responsive Websites</span>
+            <span>REST API Integration</span>
+            <span>React.js Learning</span>
+            <span>Node.js + Express</span>
+          </div>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">See My Work</a>
+            <a class="button button-secondary" href="#contact">Contact Me</a>
+          </div>
+
+          <div class="hero-metrics">
+            <article class="metric-pill experience-metric">
+              <strong>Fresher</strong>
+              <span>Experience</span>
+            </article>
+            <article class="metric-pill">
+              <strong class="stat-number" data-target="2">0</strong>
+              <span>Featured projects</span>
+            </article>
+            <article class="metric-pill">
+              <strong class="stat-number" data-target="9">0</strong>
+              <span>Core technologies</span>
+            </article>
+          </div>
+        </div>
+
+        <div class="hero-stage reveal">
+          <figure class="profile-portrait" data-tilt>
+            <img src="images/vicky.jpeg" alt="Vikky Podiyam, Full-Stack Developer" fetchpriority="high">
+            <figcaption><span>Vikky Podiyam</span><small>FULL-STACK DEVELOPER</small></figcaption>
+          </figure>
+          <div class="hero-orbit" aria-hidden="true"><span>BUILD<br>·<br>LEARN<br>·<br>SHIP</span></div>
+          <div class="hero-index" aria-hidden="true"><span>VP</span><small>PORTFOLIO<br>2026</small></div>
+          <article class="glass-card code-window tilt-card">
+            <div class="window-bar">
+              <div class="window-dots" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <p>build-profile.js</p>
+            </div>
+            <pre><code>const developer = {
+  name: "Vikky Podiyam",
+  role: "Full-Stack Developer",
+  location: "Chhattisgarh",
+  focus: ["Full-Stack Apps", "REST APIs", "Database-Driven Products"],
+  stack: ["HTML", "CSS", "JavaScript", "Node.js", "Express.js", "MongoDB", "React.js"],
+  strengths: [
+    "Quick learner",
+    "Problem solving",
+    "Teamwork",
+    "User-friendly websites"
+  ],
+  mission: "Build useful digital products with a full-stack toolkit"
+};</code></pre>
+          </article>
+
+          <div class="stage-panels">
+            <article class="glass-card stage-card tilt-card">
+              <span class="card-label">Current Focus</span>
+              <h2>Completed frontend fundamentals; currently learning React.js and building backend apps with Node.js, Express.js, and MongoDB</h2>
+            </article>
+
+            <article class="glass-card stage-card accent-card tilt-card">
+              <span class="card-label">Build Signals</span>
+              <ul class="compact-list">
+                <li>Backend APIs with Node.js, Express.js, and MongoDB</li>
+                <li>CRUD workflows, authentication, and database integration</li>
+                <li>Currently learning React.js for frontend development</li>
+              </ul>
+            </article>
+          </div>
+          <div class="hero-status"><span></span> Available for collaboration <b>CHHATTISGARH, IN</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stack-strip" aria-label="Technology highlights">
+      <div class="container stack-track">
+        <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React.js</span>
+        <span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>REST APIs</span>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">About</p>
+          <h2>Full-stack developer building useful digital products</h2>
+        </div>
+
+        <div class="about-layout">
+          <article class="glass-card about-story reveal">
+            <p>
+              I am a Full-Stack Developer who builds responsive interfaces and database-driven applications.
+              My work includes backend APIs, CRUD operations, authentication flows, and MongoDB data storage.
+            </p>
+            <p>
+              I completed frontend fundamentals in HTML, CSS, and JavaScript and studied backend development
+              with Node.js, Express.js, and MongoDB through practical projects. I am currently learning React.js.
+            </p>
+          </article>
+
+          <div class="insight-grid">
+            <article class="glass-card insight-card reveal tilt-card">
+              <span class="card-label">Technical Skills</span>
+              <h3>Web development stack I use in practice</h3>
+              <p>HTML, CSS, JavaScript, React.js, Node.js, Express.js, MongoDB, Mongoose, and REST APIs.</p>
+            </article>
+
+            <article class="glass-card insight-card reveal tilt-card">
+              <span class="card-label">Tools</span>
+              <h3>Useful productivity tools alongside coding</h3>
+              <p>Git, GitHub, VS Code, and Netlify for development, collaboration, and deployment.</p>
+            </article>
+
+            <article class="glass-card insight-card reveal tilt-card">
+              <span class="card-label">Soft Skills</span>
+              <h3>Work style focused on growth and collaboration</h3>
+              <p>My strengths include communication, teamwork, time management, problem-solving, a positive attitude, and a strong work ethic.</p>
+            </article>
+
+            <article class="glass-card insight-card reveal tilt-card">
+              <span class="card-label">Languages</span>
+              <h3>Communication and collaboration</h3>
+              <p>Fluent in Hindi and intermediate in English, with a focus on teamwork, leadership, and clear communication.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Skills Matrix</p>
+          <h2>Real skills and tools from my learning journey</h2>
+        </div>
+
+        <div class="matrix-grid">
+          <article class="glass-card matrix-card reveal tilt-card">
+            <div class="matrix-head">
+              <h3>HTML and CSS Systems</h3>
+              <span>01</span>
+            </div>
+            <p>Responsive website layouts, clean structure, page sections, styling practice, and user-friendly presentation.</p>
+            <div class="skill-meter" aria-hidden="true"><span style="width: 92%"></span></div>
+            <ul class="feature-list">
+              <li>Responsive landing pages and portfolio pages</li>
+              <li>Clean layouts using sections, cards, and spacing</li>
+              <li>Better visual structure for readable websites</li>
+            </ul>
+          </article>
+
+          <article class="glass-card matrix-card reveal tilt-card">
+            <div class="matrix-head">
+              <h3>JavaScript and APIs</h3>
+              <span>02</span>
+            </div>
+            <p>JavaScript fundamentals, DOM based interaction, and API practice through small web development projects.</p>
+            <div class="skill-meter" aria-hidden="true"><span style="width: 84%"></span></div>
+            <ul class="feature-list">
+              <li>Interactive behavior and user-focused project logic</li>
+              <li>API use in learning based web projects</li>
+              <li>Hands-on practice with modern browser features</li>
+            </ul>
+          </article>
+
+          <article class="glass-card matrix-card reveal tilt-card">
+            <div class="matrix-head">
+              <h3>Backend and Databases</h3>
+              <span>03</span>
+            </div>
+            <p>Backend development with Node.js, Express.js, MongoDB, Mongoose, and REST APIs through practical applications.</p>
+            <div class="skill-meter" aria-hidden="true"><span style="width: 76%"></span></div>
+            <ul class="feature-list">
+              <li>REST API development and CRUD operations</li>
+              <li>MongoDB data modeling with Mongoose</li>
+              <li>Authentication and email OTP verification</li>
+            </ul>
+          </article>
+
+          <article class="glass-card matrix-card reveal tilt-card">
+            <div class="matrix-head">
+              <h3>Productivity and Collaboration</h3>
+              <span>04</span>
+            </div>
+            <p>Alongside technical skills, I focus on documentation, communication, teamwork, and time management.</p>
+            <div class="skill-meter" aria-hidden="true"><span style="width: 88%"></span></div>
+            <ul class="feature-list">
+              <li>Git, GitHub, VS Code, and Netlify</li>
+              <li>Communication, teamwork, and leadership</li>
+              <li>Problem-solving, time management, and quick learning</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-lab" id="lab">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Stack Lab</p>
+          <h2>Interactive breakdown of how I use each technology</h2>
+        </div>
+
+        <div class="lab-layout">
+          <aside class="glass-card lab-sidebar reveal">
+            <p class="lab-caption">Pick a layer</p>
+            <button class="stack-tab is-active" type="button" data-stack="html" aria-pressed="true">HTML Systems</button>
+            <button class="stack-tab" type="button" data-stack="css" aria-pressed="false">CSS Direction</button>
+            <button class="stack-tab" type="button" data-stack="javascript" aria-pressed="false">JavaScript UX</button>
+            <button class="stack-tab" type="button" data-stack="react" aria-pressed="false">React.js</button>
+            <button class="stack-tab" type="button" data-stack="node" aria-pressed="false">Node.js Backend</button>
+            <p class="lab-side-note">
+              Explore how I use frontend technologies, APIs, and databases in practical projects.
+            </p>
+          </aside>
+
+          <article class="glass-card lab-panel reveal">
+            <div class="lab-header">
+              <div>
+                <p class="eyebrow" id="stack-eyebrow">Structure Layer</p>
+                <h3 id="stack-title">Semantic layouts that scale with content</h3>
+              </div>
+
+              <div class="lab-strength">
+                <span>Confidence</span>
+                <strong id="stack-strength">94%</strong>
+              </div>
+            </div>
+
+            <p class="lab-description" id="stack-description">
+              I map sections, hierarchy, and reusable content blocks so the interface stays clean even as the project grows.
+            </p>
+
+            <div class="lab-grid">
+              <article class="lab-column">
+                <span class="lab-label">What I use</span>
+                <ul class="plain-list" id="stack-tools"></ul>
+              </article>
+
+              <article class="lab-column">
+                <span class="lab-label">What I build</span>
+                <ul class="plain-list" id="stack-outcomes"></ul>
+              </article>
+            </div>
+
+            <div class="lab-footer">
+              <div class="confidence-track" aria-hidden="true">
+                <span id="stack-level-bar" style="width: 94%"></span>
+              </div>
+              <div class="stack-badges" id="stack-badges"></div>
+            </div>
+
+            <article class="glass-card lab-code">
+              <div class="window-bar">
+                <div class="window-dots" aria-hidden="true">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <p>stack-preview.ts</p>
+              </div>
+              <pre><code id="stack-snippet"></code></pre>
+            </article>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="experience">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Experience</p>
+          <h2>Three years of experience, shaped by people and projects</h2>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-step">2026 - Present</div>
+            <div class="glass-card timeline-card">
+              <span class="card-label">NavGurukul</span>
+              <h3>Hackathon Facilitator</h3>
+              <p>Facilitating hackathon activities and supporting students during the event. Encouraging teamwork, problem-solving, and project collaboration.</p>
+              <div class="timeline-tags">
+                <span>Facilitation</span>
+                <span>Teamwork</span>
+                <span>Problem-Solving</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-step">2025 - 2026</div>
+            <div class="glass-card timeline-card">
+              <span class="card-label">NavGurukul</span>
+              <h3>Life Skill Facilitator</h3>
+              <p>Conducted sessions to strengthen students’ communication and confidence. Organized activities that encouraged teamwork, participation, leadership, and collaboration.</p>
+              <div class="timeline-tags">
+                <span>Communication</span>
+                <span>Leadership</span>
+                <span>Student Engagement</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-step">2025</div>
+            <div class="glass-card timeline-card">
+              <span class="card-label">NavGurukul</span>
+              <h3>Discipline Coordinator</h3>
+              <p>Maintained discipline and supported smooth campus operations. Coordinated with students to address concerns and promote a positive campus environment.</p>
+              <div class="timeline-tags">
+                <span>Coordination</span>
+                <span>Campus Operations</span>
+                <span>Student Support</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Education</p>
+          <h2>Education and certifications</h2>
+        </div>
+
+        <div class="capability-grid">
+          <article class="glass-card capability-card reveal tilt-card">
+            <span class="capability-index">01</span>
+            <h3>School of Programming</h3>
+            <p>NavGurukul - 2025 to Present. Completed frontend fundamentals with HTML, CSS, and JavaScript. Currently learning React.js; studied backend development with Node.js, Express.js, and MongoDB through practical projects.</p>
+          </article>
+          <article class="glass-card capability-card reveal tilt-card">
+            <span class="capability-index">02</span>
+            <h3>Diploma in Computer Application</h3>
+            <p>Dr. C. V. Raman University, Bilaspur - 2024 to 2025.</p>
+          </article>
+          <article class="glass-card capability-card reveal tilt-card">
+            <span class="capability-index">03</span>
+            <h3>Higher Secondary Education (Class 12)</h3>
+            <p>DAV RPS School, Dharampur - 2022 to 2023.</p>
+          </article>
+          <article class="glass-card capability-card reveal tilt-card">
+            <span class="capability-index">04</span>
+            <h3>Certifications</h3>
+            <p>Computer Application Certification - Dr. C. V. Raman University<br>Web Development Learning Program - NavGurukul School of Programming</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Projects</p>
+          <h2>Featured full-stack and community projects</h2>
+        </div>
+
+        <div class="project-toolbar reveal">
+          <div class="filter-group" role="tablist" aria-label="Project filters">
+            <button class="filter-button is-active" type="button" data-filter="all" data-title="Featured projects" data-description="Explore my full-stack complaint management system and community website.">All</button>
+            <button class="filter-button" type="button" data-filter="frontend" data-title="Community website" data-description="Explore the Empowering Dantewada Digitally website and its responsive design.">Frontend</button>
+            <button class="filter-button" type="button" data-filter="api" data-title="Backend / API project" data-description="Explore CampusCare, a full-stack complaint management system.">Backend / API</button>
+          </div>
+
+          <label class="project-search-wrap" for="project-search">
+            <span aria-hidden="true">⌕</span>
+            <input id="project-search" class="project-search" type="search" placeholder="Search my work..." autocomplete="off">
+            <kbd>/</kbd>
+          </label>
+
+          <div class="filter-copy glass-card">
+            <strong id="filter-title">Featured projects</strong>
+            <p id="filter-description">Browse the CampusCare full-stack app and the Empowering Dantewada community website.</p>
+          </div>
+        </div>
+
+        <div class="projects-layout">
+        <div class="projects-grid">
+          <article class="glass-card project-card reveal tilt-card" data-category="api" data-project-name="CampusCare Complaint Management System" data-project-tags="Node.js Express.js MongoDB Mongoose REST API backend full stack complaint">
+              <div class="project-head"><span class="card-label">01 / Full-Stack App</span><span class="project-code">PX-01</span></div>
+              <h3>CampusCare - Complaint Management System</h3>
+              <p>A campus complaint management system that helps students report issues and track each complaint through resolution.</p>
+              <div class="project-footer"><div class="tag-list"><span>Node.js</span><span>Express.js</span><span>MongoDB</span></div><a class="inspect-button project-live-link" href="https://campusmanagementsystem1-1.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo</a><button class="inspect-button" type="button" data-project="PX-01">Case Study</button></div>
+            </article>
+          <article class="glass-card project-card reveal tilt-card" data-category="frontend" data-project-name="Empowering Dantewada Digitally" data-project-tags="HTML CSS responsive design accessibility frontend community website">
+              <div class="project-head"><span class="card-label">02 / Community Website</span><span class="project-code">PX-02</span></div>
+              <h3>Empowering Dantewada Digitally</h3>
+              <p>A community-focused website showcasing local digital initiatives with responsive layouts and an accessible interface.</p>
+              <div class="project-footer"><div class="tag-list"><span>HTML</span><span>CSS</span><span>Responsive Design</span></div><a class="inspect-button project-live-link" href="https://tubular-platypus-6d22a4.netlify.app/" target="_blank" rel="noopener noreferrer">Live Demo</a><button class="inspect-button" type="button" data-project="PX-02">Case Study</button></div>
+            </article>
+          </div>
+          <p class="projects-empty" hidden>No projects match your search. Try another keyword or filter.</p>
+
+          <aside class="glass-card spotlight-card reveal">
+            <p class="eyebrow">Showcase Logic</p>
+            <h3>Projects built to solve practical problems</h3>
+            <p>
+              CampusCare helps students submit and track campus complaints. Empowering Dantewada Digitally
+              showcases local digital initiatives through a responsive, accessible website.
+            </p>
+            <div class="spotlight-points">
+              <div>
+                <strong>Responsive Websites</strong>
+                <span>Responsive, accessible layouts built with HTML and CSS</span>
+              </div>
+              <div>
+                <strong>Full-Stack Development</strong>
+                <span>Student registration, complaint workflows, and live status tracking</span>
+              </div>
+              <div>
+                <strong>Authentication and Security</strong>
+                <span>Email OTP verification for password resets and account security</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Work Style</p>
+          <h2>Personal strengths that support my technical growth</h2>
+        </div>
+
+        <div class="workflow-grid">
+          <article class="glass-card workflow-card reveal">
+            <span>01</span>
+            <h3>Quick Learner</h3>
+            <p>I learn new concepts quickly and apply them in projects as part of my ongoing development.</p>
+          </article>
+
+          <article class="glass-card workflow-card reveal">
+            <span>02</span>
+            <h3>Teamwork</h3>
+            <p>I enjoy contributing positively in group settings and coordinating with others.</p>
+          </article>
+
+          <article class="glass-card workflow-card reveal">
+            <span>03</span>
+            <h3>Problem Solving</h3>
+            <p>I strengthen my technical thinking by solving coding challenges and practical project problems.</p>
+          </article>
+
+          <article class="glass-card workflow-card reveal">
+            <span>04</span>
+            <h3>Positive and Hardworking</h3>
+            <p>I focus on long-term growth through consistent effort, time management, and a positive attitude.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-workspace" id="workspace">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Workspace</p>
+          <h2>A closer look at how I learn and build</h2>
+        </div>
+
+        <div class="workspace-grid">
+          <div class="workspace-live-grid">
+            <article class="glass-card workspace-panel">
+              <p class="eyebrow">Current Focus</p>
+              <h3>Full-stack development toolkit</h3>
+              <p>
+                Building web applications across the frontend, backend, and database layers. Currently learning React.js.
+              </p>
+              <div class="workspace-status-row">
+                <span class="workspace-chip workspace-chip-live">Open for collaboration</span>
+                <span class="workspace-chip">React.js in progress</span>
+              </div>
+            </article>
+
+            <article class="glass-card workspace-panel">
+              <p class="eyebrow">Development Highlights</p>
+              <ul class="plain-list">
+                <li>Responsive layouts built with semantic HTML</li>
+                <li>Interactive experiences powered by JavaScript</li>
+                <li>Projects deployed with GitHub and Netlify</li>
+              </ul>
+            </article>
+
+            <article class="glass-card workspace-panel">
+              <p class="eyebrow">Quick Actions</p>
+              <div class="workspace-actions">
+                <a class="button button-secondary" href="#lab">Open Stack Lab</a>
+                <a class="button button-secondary" href="#projects">View Case Studies</a>
+                <a class="button button-primary" href="#contact">Get in touch</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="glass-card contact-shell reveal">
+          <div class="contact-copy">
+            <p class="eyebrow">Contact</p>
+            <h2>Let’s connect about web development opportunities and project work</h2>
+            <p>
+              I am open to opportunities, collaborations, and practical projects as I grow in web development.
+              You can reach me using the contact details below.
+            </p>
+
+            <div class="contact-status">
+              <span>Chhattisgarh</span>
+              <span>Hindi Fluent</span>
+              <span>English Intermediate</span>
+              <span>Quick Learner</span>
+            </div>
+          </div>
+
+          <div class="contact-panel">
+            <div class="contact-line">
+              <span>Email</span>
+              <a href="mailto:viktypodiyam25@navgurukul.org">viktypodiyam25@navgurukul.org</a>
+            </div>
+            <div class="contact-line">
+              <span>Phone</span>
+              <a href="tel:+918815191819">+91 8815191819</a>
+            </div>
+            <div class="contact-line">
+              <span>Netlify</span>
+              <a href="https://netlify.com" target="_blank" rel="noopener noreferrer">netlify.com</a>
+            </div>
+            <div class="contact-line">
+              <span>LinkedIn</span>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">linkedin.com</a>
+            </div>
+            <div class="contact-line">
+              <span>GitHub</span>
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer">github.com</a>
+            </div>
+            <div class="contact-line">
+              <span>Focus</span>
+              <p>HTML5, CSS3, JavaScript, React.js, Node.js, Express.js, MongoDB, Mongoose, and REST APIs</p>
+            </div>
+
+            <form class="contact-form" id="contact-form">
+              <label for="contact-name">Your name</label>
+              <input id="contact-name" name="name" autocomplete="name" maxlength="100" required>
+              <label for="contact-email">Your email</label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" name="message" rows="4" maxlength="5000" required></textarea>
+              <div class="contact-actions">
+                <button class="button button-primary send-email" type="submit">Send Message</button>
+                <a class="button button-secondary" href="tel:+918815191819">Call Now</a>
+              </div>
+              <p class="contact-form-status" id="contact-form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p>Built to showcase Vikky Podiyam's web development journey and project practice.</p>
+      <p>&copy; <span id="year"></span> Vikky Podiyam Portfolio</p>
+    </div>
+  </footer>
+
+  <div class="modal-shell" id="project-modal-shell" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="project-modal glass-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-top">
+        <div>
+          <p class="eyebrow" id="modal-kicker">Case Study</p>
+          <h2 id="modal-title">CampusCare - Complaint Management System</h2>
+        </div>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close project details">Close</button>
+      </div>
+
+      <p class="modal-summary" id="modal-summary"></p>
+      <div class="modal-tags" id="modal-tags"></div>
+
+      <div class="modal-grid">
+        <article class="modal-panel">
+          <span class="lab-label">Challenge</span>
+          <p id="modal-challenge"></p>
+        </article>
+
+        <article class="modal-panel">
+          <span class="lab-label">Build Focus</span>
+          <p id="modal-build"></p>
+        </article>
+
+        <article class="modal-panel">
+          <span class="lab-label">Outcome</span>
+          <p id="modal-outcome"></p>
+        </article>
+
+        <article class="modal-panel">
+          <span class="lab-label">Highlights</span>
+          <ul class="plain-list" id="modal-highlights"></ul>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <div class="command-palette" id="command-palette" hidden>
+    <div class="command-backdrop" data-close-command></div>
+    <section class="command-dialog glass-card" role="dialog" aria-modal="true" aria-labelledby="command-title">
+      <div class="command-head">
+        <div>
+          <p class="eyebrow">Quick Navigation</p>
+          <h2 id="command-title">Jump anywhere in the portfolio</h2>
+        </div>
+        <button class="palette-close" type="button" data-close-command aria-label="Close quick navigation">Esc</button>
+      </div>
+
+      <div class="command-list">
+        <button class="command-item" type="button" data-target="#home">
+          <strong>Home</strong>
+          <span>Hero, summary, and quick entry point</span>
+        </button>
+        <button class="command-item" type="button" data-target="#about">
+          <strong>About</strong>
+          <span>Story, approach, and background</span>
+        </button>
+        <button class="command-item" type="button" data-target="#skills">
+          <strong>Skills Matrix</strong>
+          <span>Core strengths across the stack</span>
+        </button>
+        <button class="command-item" type="button" data-target="#lab">
+          <strong>Stack Lab</strong>
+          <span>Interactive technology breakdown</span>
+        </button>
+        <button class="command-item" type="button" data-target="#workspace">
+          <strong>Workspace</strong>
+          <span>Workspace and learning notes</span>
+        </button>
+        <button class="command-item" type="button" data-target="#experience">
+          <strong>Experience</strong>
+          <span>Workflow and delivery phases</span>
+        </button>
+        <button class="command-item" type="button" data-target="#projects">
+          <strong>Projects</strong>
+          <span>Filtered showcase and case studies</span>
+        </button>
+        <button class="command-item" type="button" data-target="#contact">
+          <strong>Contact</strong>
+          <span>Reach out for projects and collaborations</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

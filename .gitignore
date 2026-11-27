@@ -1,0 +1,3 @@
+.env
+backend/data/content.json
+node_modules/
