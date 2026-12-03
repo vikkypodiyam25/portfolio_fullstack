@@ -171,38 +171,6 @@ const stackProfiles = {
   }
 };
 
-const projectDetails = {
-  "PX-01": {
-    kicker: "Full-Stack Project",
-    title: "CampusCare - Complaint Management System",
-    summary: "A campus complaint management system that helps students report issues and track each complaint from submission through resolution.",
-    challenge: "Students need a straightforward way to report campus issues and follow the status of each complaint.",
-    build: "Built student registration, login, a complaint dashboard, issue submission, status tracking, and email OTP verification for password resets.",
-    outcome: "A full-stack workflow for submitting and tracking campus complaints.",
-    tags: ["Node.js", "Express.js", "MongoDB", "Mongoose", "REST API"],
-    highlights: [
-      "Student registration, login, and complaint dashboard",
-      "Complaint category, location, and issue description fields",
-      "Pending, in-progress, and resolved status tracking",
-      "Email OTP verification for password reset and account security"
-    ]
-  },
-  "PX-02": {
-    kicker: "Community Website",
-    title: "Empowering Dantewada Digitally",
-    summary: "A community-focused website showcasing local digital initiatives through a responsive and accessible interface.",
-    challenge: "Present local digital initiatives in a clear, accessible format that works across screen sizes.",
-    build: "Created the website with HTML and CSS, using semantic markup and responsive layouts.",
-    outcome: "A user-friendly community website designed for different screen sizes.",
-    tags: ["HTML", "CSS", "Responsive Design", "Accessibility"],
-    highlights: [
-      "Community-focused local digital initiatives",
-      "Responsive layouts for different screen sizes",
-      "Semantic HTML and modern CSS practices"
-    ]
-  },
-};
-
 let lastOverlayTrigger = null;
 
 function readThemePreference() {
@@ -361,25 +329,21 @@ if (revealItems.length) {
   revealItems.forEach((item) => revealObserver.observe(item));
 }
 
-if (rotatingText && rotatingText.dataset.words) {
-  const words = rotatingText.dataset.words
-    .split(",")
-    .map((word) => word.trim())
-    .filter(Boolean);
+if (rotatingText && rotatingText.dataset.words && !prefersReducedMotion) {
+  let index = 0;
 
-  if (words.length > 1 && !prefersReducedMotion) {
-    let index = 0;
+  window.setInterval(() => {
+    rotatingText.style.opacity = "0";
 
-    window.setInterval(() => {
-      rotatingText.style.opacity = "0";
-
-      window.setTimeout(() => {
-        index = (index + 1) % words.length;
-        rotatingText.textContent = words[index];
-        rotatingText.style.opacity = "1";
-      }, 180);
-    }, 1900);
-  }
+    window.setTimeout(() => {
+      const words = rotatingText.dataset.words.split(",").map((word) => word.trim()).filter(Boolean);
+      if (!words.length) return;
+      if (words.length === 1) { rotatingText.textContent = words[0]; return; }
+      index = (index + 1) % words.length;
+      rotatingText.textContent = words[index];
+      rotatingText.style.opacity = "1";
+    }, 180);
+  }, 1900);
 }
 
 function updateScrollProgress() {
@@ -458,7 +422,7 @@ function renderStackProfile(key) {
   }
 
   if (stackLevelBar) {
-    stackLevelBar.style.width = profile.strength;
+    stackLevelBar.style.width = `${Number.parseFloat(profile.strength) || 0}%`;
   }
 
   if (stackSnippet) {
@@ -469,23 +433,18 @@ function renderStackProfile(key) {
   renderList(stackOutcomes, profile.outcomes);
   renderBadges(stackBadges, profile.badges);
 
-  stackTabs.forEach((tab) => {
+  document.querySelectorAll(".stack-tab").forEach((tab) => {
     const isActive = tab.dataset.stack === key;
     tab.classList.toggle("is-active", isActive);
     tab.setAttribute("aria-pressed", String(isActive));
   });
 }
 
-if (stackTabs.length) {
-  renderStackProfile("html");
-
-  stackTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const key = tab.dataset.stack || "html";
-      renderStackProfile(key);
-    });
-  });
-}
+if (stackTabs.length) renderStackProfile("html");
+document.querySelector(".lab-sidebar")?.addEventListener("click", (event) => {
+  const tab = event.target.closest(".stack-tab");
+  if (tab) renderStackProfile(tab.dataset.stack);
+});
 
 function updateProjectVisibility() {
   const query = projectSearch?.value.trim().toLocaleLowerCase() || "";
@@ -544,16 +503,16 @@ document.addEventListener("keydown", (event) => {
 
 function openProjectModal(projectId, trigger) {
   const card = trigger?.closest(".project-card");
-  const project = projectDetails[projectId] || (card ? {
+  const project = card ? {
     kicker: card.querySelector(".card-label")?.textContent || "Project",
     title: card.querySelector("h3")?.textContent || "Project",
     summary: card.querySelector("p")?.textContent || "",
-    challenge: "See the project overview and implementation highlights.",
-    build: card.dataset.category || "Portfolio project",
-    outcome: card.dataset.liveUrl ? "Open the live demo from the project card." : "Project details are available in the highlights.",
+    challenge: card.dataset.challenge || "See the project overview and implementation highlights.",
+    build: card.dataset.build || card.dataset.category || "Portfolio project",
+    outcome: card.dataset.outcome || (card.dataset.liveUrl ? "Open the live demo from the project card." : "Project details are available in the highlights."),
     tags: Array.from(card.querySelectorAll(".tag-list span"), (tag) => tag.textContent),
     highlights: (card.dataset.details || "").split("\n").filter(Boolean)
-  } : null);
+  } : null;
 
   if (!project || !projectModalShell) {
     return;
@@ -808,8 +767,126 @@ async function loadPortfolioContent() {
     if (!response.ok) return;
     const content = await response.json();
     const profile = content.profile;
+    const sections = content.sections || {};
+    const copy = sections.copy || {};
+    const setText = (selector, value) => { const element = document.querySelector(selector); if (element && value) element.textContent = value; };
+    for (const [selector, key] of [["#about .section-heading h2", "aboutHeading"], ["#skills .section-heading h2", "skillsHeading"], ["#lab .section-heading h2", "labHeading"], ["#experience .section-heading h2", "experienceHeading"], ["#projects .section-heading h2", "projectsHeading"], [".spotlight-card h3", "spotlightTitle"], ["#workspace .section-heading h2", "workspaceHeading"], ["#contact h2", "contactHeading"]]) setText(selector, copy[key]);
+    for (const [selector, key] of [[".capability-grid", "educationHeading"], [".workflow-grid", "strengthsHeading"]]) {
+      const heading = document.querySelector(selector)?.parentElement?.querySelector(".section-heading h2");
+      if (heading && copy[key]) heading.textContent = copy[key];
+    }
+    setText(".stage-card h2", copy.heroFocus);
+    setText(".workspace-panel h3", copy.workspaceTitle);
+    const workspaceDescription = document.querySelector("#workspace .workspace-panel > p:not(.eyebrow)");
+    if (workspaceDescription && copy.workspaceDescription) workspaceDescription.textContent = copy.workspaceDescription;
+    const contactDescription = document.querySelector("#contact .contact-copy > p:not(.eyebrow)");
+    if (contactDescription && copy.contactDescription) contactDescription.textContent = copy.contactDescription;
+    const heroStatus = document.querySelector(".hero-status");
+    if (heroStatus?.childNodes[1] && copy.heroStatus) heroStatus.childNodes[1].textContent = ` ${copy.heroStatus} `;
+    setText(".hero-status b", copy.heroLocation);
+    const replaceTextItems = (host, items, tag = "span", className = "") => {
+      if (!host) return;
+      host.replaceChildren(...items.map((value) => {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        node.textContent = value;
+        return node;
+      }));
+    };
+    replaceTextItems(document.querySelector(".hero-badges"), sections.heroBadges || []);
+    replaceTextItems(document.querySelector(".stage-panels .compact-list"), sections.buildSignals || [], "li");
+    replaceTextItems(document.querySelector(".stack-track"), profile.skills.split(",").map((value) => value.trim()).filter(Boolean));
+    if (Array.isArray(sections.stackProfiles) && sections.stackProfiles.length) {
+      Object.keys(stackProfiles).forEach((key) => delete stackProfiles[key]);
+      sections.stackProfiles.forEach((item, index) => {
+        const key = item.key || `stack-${index + 1}`;
+        stackProfiles[key] = { eyebrow: item.eyebrow, title: item.title, description: item.description, strength: item.strength, tools: item.tools, outcomes: item.outcomes, badges: item.badges, snippet: item.snippet };
+      });
+      const sidebar = document.querySelector(".lab-sidebar");
+      const note = sidebar?.querySelector(".lab-side-note");
+      if (sidebar) {
+        sidebar.querySelectorAll(".stack-tab").forEach((tab) => tab.remove());
+        sections.stackProfiles.forEach((item, index) => {
+          const tab = document.createElement("button"); tab.className = `stack-tab${index === 0 ? " is-active" : ""}`; tab.type = "button"; tab.dataset.stack = item.key || `stack-${index + 1}`; tab.setAttribute("aria-pressed", String(index === 0)); tab.textContent = item.label;
+          if (note) sidebar.insertBefore(tab, note); else sidebar.append(tab);
+        });
+        renderStackProfile(sections.stackProfiles[0].key || "stack-1");
+      }
+    }
+    const insightsHost = document.querySelector(".insight-grid");
+    if (insightsHost && Array.isArray(sections.insights)) {
+      insightsHost.replaceChildren(...sections.insights.map((item) => {
+        const card = document.createElement("article");
+        card.className = "glass-card insight-card reveal tilt-card is-visible";
+        const label = document.createElement("span"); label.className = "card-label"; label.textContent = item.label;
+        const title = document.createElement("h3"); title.textContent = item.title;
+        const description = document.createElement("p"); description.textContent = item.label === "Technical Skills" ? profile.skills : item.description;
+        card.append(label, title, description);
+        return card;
+      }));
+    }
+    const skillsHost = document.querySelector(".matrix-grid");
+    if (skillsHost && Array.isArray(sections.skillCards)) {
+      skillsHost.replaceChildren(...sections.skillCards.map((item, index) => {
+        const card = document.createElement("article"); card.className = "glass-card matrix-card reveal tilt-card is-visible";
+        const head = document.createElement("div"); head.className = "matrix-head";
+        const title = document.createElement("h3"); title.textContent = item.title;
+        const number = document.createElement("span"); number.textContent = String(index + 1).padStart(2, "0"); head.append(title, number);
+        const description = document.createElement("p"); description.textContent = item.description;
+        const meter = document.createElement("div"); meter.className = "skill-meter"; meter.setAttribute("aria-hidden", "true");
+        const meterFill = document.createElement("span"); meterFill.style.width = `${item.level}%`; meter.append(meterFill);
+        const points = document.createElement("ul"); points.className = "feature-list";
+        (item.points || []).forEach((text) => { const li = document.createElement("li"); li.textContent = text; points.append(li); });
+        card.append(head, description, meter, points); return card;
+      }));
+    }
+    const experienceHost = document.querySelector(".timeline");
+    if (experienceHost && Array.isArray(sections.experience)) {
+      experienceHost.replaceChildren(...sections.experience.map((item) => {
+        const row = document.createElement("article"); row.className = "timeline-item reveal is-visible";
+        const period = document.createElement("div"); period.className = "timeline-step"; period.textContent = item.period;
+        const card = document.createElement("div"); card.className = "glass-card timeline-card";
+        const org = document.createElement("span"); org.className = "card-label"; org.textContent = item.organization;
+        const title = document.createElement("h3"); title.textContent = item.title;
+        const description = document.createElement("p"); description.textContent = item.description;
+        const tags = document.createElement("div"); tags.className = "timeline-tags";
+        item.tags.split(",").map((value) => value.trim()).filter(Boolean).forEach((value) => { const span = document.createElement("span"); span.textContent = value; tags.append(span); });
+        card.append(org, title, description, tags); row.append(period, card); return row;
+      }));
+    }
+    const educationHost = document.querySelector(".capability-grid");
+    if (educationHost && Array.isArray(sections.education)) {
+      educationHost.replaceChildren(...sections.education.map((item, index) => {
+        const card = document.createElement("article"); card.className = "glass-card capability-card reveal tilt-card is-visible";
+        const number = document.createElement("span"); number.className = "capability-index"; number.textContent = String(index + 1).padStart(2, "0");
+        const title = document.createElement("h3"); title.textContent = item.title;
+        const description = document.createElement("p"); description.textContent = item.description;
+        card.append(number, title, description); return card;
+      }));
+    }
+    const strengthsHost = document.querySelector(".workflow-grid");
+    if (strengthsHost && Array.isArray(sections.strengths)) {
+      strengthsHost.replaceChildren(...sections.strengths.map((item, index) => {
+        const card = document.createElement("article"); card.className = "glass-card workflow-card reveal is-visible";
+        const number = document.createElement("span"); number.textContent = String(index + 1).padStart(2, "0");
+        const title = document.createElement("h3"); title.textContent = item.title;
+        const description = document.createElement("p"); description.textContent = item.description;
+        card.append(number, title, description); return card;
+      }));
+    }
+    const workspaceList = document.querySelector("#workspace .workspace-panel:nth-child(2) .plain-list");
+    replaceTextItems(workspaceList, sections.workspaceHighlights || [], "li");
+    const spotlight = document.querySelector(".spotlight-points");
+    if (spotlight && Array.isArray(sections.spotlightPoints)) {
+      spotlight.replaceChildren(...sections.spotlightPoints.map((item) => {
+        const row = document.createElement("div"); const title = document.createElement("strong"); title.textContent = item.title;
+        const description = document.createElement("span"); description.textContent = item.description; row.append(title, description); return row;
+      }));
+    }
 
-    document.querySelectorAll(".brand-copy strong").forEach((item) => { item.textContent = profile.name; });
+    document.title = `${profile.name} | ${profile.role} Portfolio`;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", `${profile.name} portfolio showcasing ${profile.role}, skills, projects, and contact details.`);
+    document.querySelectorAll(".brand-copy strong, .footer-name").forEach((item) => { item.textContent = profile.name; });
     document.querySelectorAll(".brand-copy small").forEach((item) => { item.textContent = profile.role; });
     const heroKicker = document.querySelector(".hero-copy > .eyebrow");
     if (heroKicker) heroKicker.textContent = `${profile.name} • ${profile.role}`;
@@ -817,49 +894,69 @@ async function loadPortfolioContent() {
     if (heroHeading?.firstChild) heroHeading.firstChild.textContent = `${profile.hero} `;
     const heroIntro = document.querySelector(".hero-text");
     if (heroIntro) heroIntro.textContent = profile.intro;
+    if (rotatingText) {
+      const words = profile.skills.split(",").map((skill) => skill.trim()).filter(Boolean);
+      rotatingText.dataset.words = words.join(",");
+      rotatingText.textContent = words[0] || "web development";
+    }
+    document.querySelectorAll(".profile-portrait figcaption span").forEach((item) => { item.textContent = profile.name; });
+    document.querySelectorAll(".profile-portrait figcaption small").forEach((item) => { item.textContent = profile.role.toUpperCase(); });
+    document.querySelectorAll(".profile-portrait img").forEach((item) => { item.alt = `${profile.name}, ${profile.role}`; });
     const projectCount = document.querySelector('.hero-metrics .metric-pill:nth-child(2) .stat-number');
     if (projectCount) {
       projectCount.dataset.target = String(content.projects.length);
       projectCount.textContent = String(content.projects.length);
     }
-    const aboutHeading = document.querySelector("#about .section-heading h2");
-    if (aboutHeading) aboutHeading.textContent = `${profile.role} building useful digital products`;
-
+    const skillCount = document.querySelector('.hero-metrics .metric-pill:nth-child(3) .stat-number');
+    if (skillCount) {
+      const count = profile.skills.split(",").map((skill) => skill.trim()).filter(Boolean).length;
+      skillCount.dataset.target = String(count);
+      skillCount.textContent = String(count);
+    }
     const codeName = document.querySelector(".code-window code");
-    if (codeName) codeName.textContent = `const developer = {\n  name: ${JSON.stringify(profile.name)},\n  role: ${JSON.stringify(profile.role)},\n  skills: ${JSON.stringify(profile.skills.split(",").map((skill) => skill.trim()).filter(Boolean))},\n  focus: "Building helpful, responsive web experiences"\n};`;
+    if (codeName) codeName.textContent = `const developer = {\n  name: ${JSON.stringify(profile.name)},\n  role: ${JSON.stringify(profile.role)},\n  location: ${JSON.stringify(profile.location)},\n  skills: ${JSON.stringify(profile.skills.split(",").map((skill) => skill.trim()).filter(Boolean))},\n  strengths: ${JSON.stringify((sections.strengths || []).map((item) => item.title))},\n  mission: ${JSON.stringify(copy.codeMission)}\n};`;
+    document.querySelectorAll(".profile-portrait img").forEach((image) => { if (profile.image) image.src = profile.image; });
+    setText(".hero-metrics .experience-metric strong", copy.heroExperience);
+    setText(".hero-metrics .metric-pill:nth-child(2) span", copy.metricProjectsLabel);
+    setText(".hero-metrics .metric-pill:nth-child(3) span", copy.metricSkillsLabel);
+    setText(".spotlight-card > p:not(.eyebrow)", copy.spotlightDescription);
+    setText(".footer-row > p:first-child", copy.footerDescription);
 
-    const aboutParagraphs = document.querySelectorAll(".about-story p");
-    profile.about.split(/\n\s*\n/).filter(Boolean).forEach((paragraph, index) => {
-      if (aboutParagraphs[index]) aboutParagraphs[index].textContent = paragraph;
-    });
-
-    document.querySelectorAll('.contact-line a[href^="mailto:"]').forEach((link) => {
-      link.href = `mailto:${profile.email}`;
-      link.textContent = profile.email;
-    });
-    document.querySelectorAll('.contact-line a[href^="tel:"]').forEach((link) => {
-      link.href = `tel:${profile.phone.replace(/[^+\d]/g, "")}`;
-      link.textContent = profile.phone;
-      link.setAttribute("aria-label", `Call ${profile.name} at ${profile.phone}`);
-    });
-    document.querySelectorAll('.contact-actions a[href^="tel:"]').forEach((link) => {
-      link.href = `tel:${profile.phone.replace(/[^+\d]/g, "")}`;
-      link.setAttribute("aria-label", `Call ${profile.name} at ${profile.phone}`);
-    });
+    const aboutStory = document.querySelector(".about-story");
+    if (aboutStory) {
+      aboutStory.replaceChildren(...profile.about.split(/\n\s*\n/).filter(Boolean).map((text) => {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = text;
+        return paragraph;
+      }));
+    }
+    const skillsCopy = document.querySelector(".technical-skills-copy");
+    if (skillsCopy) skillsCopy.textContent = profile.skills;
 
     const contactRows = Array.from(document.querySelectorAll(".contact-line"));
-    for (const [label, value] of [["Netlify", profile.netlify], ["GitHub", profile.github], ["LinkedIn", profile.linkedin]]) {
+    const setContactValue = (label, value, href, ariaLabel) => {
       const row = contactRows.find((item) => item.firstElementChild?.textContent.trim() === label);
-      if (!row) continue;
-      const oldValue = row.lastElementChild;
-      if (!value) { oldValue.textContent = "Add your profile link in the editor"; continue; }
+      if (!row) return;
+      const old = row.lastElementChild;
+      if (!value) {
+        old.replaceWith(Object.assign(document.createElement("span"), { textContent: "Add this detail in the editor" }));
+        return;
+      }
       const anchor = document.createElement("a");
-      anchor.href = value;
-      anchor.target = "_blank";
-      anchor.rel = "noopener noreferrer";
-      anchor.textContent = value.replace(/^https?:\/\//, "").replace(/\/$/, "");
-      oldValue.replaceWith(anchor);
-    }
+      anchor.href = href;
+      anchor.textContent = value;
+      if (ariaLabel) anchor.setAttribute("aria-label", ariaLabel);
+      if (label !== "Email" && label !== "Phone") { anchor.target = "_blank"; anchor.rel = "noopener noreferrer"; anchor.textContent = value.replace(/^https?:\/\//, "").replace(/\/$/, ""); }
+      old.replaceWith(anchor);
+    };
+    setContactValue("Email", profile.email, `mailto:${profile.email}`);
+    setContactValue("Phone", profile.phone, `tel:${profile.phone.replace(/[^+\d]/g, "")}`, `Call ${profile.name} at ${profile.phone}`);
+    for (const [label, value] of [["Netlify", profile.netlify], ["GitHub", profile.github], ["LinkedIn", profile.linkedin]]) setContactValue(label, value, value);
+    document.querySelectorAll('.contact-actions a[href^="tel:"]').forEach((link) => {
+      if (!profile.phone) { link.removeAttribute("href"); link.setAttribute("aria-disabled", "true"); return; }
+      link.href = `tel:${profile.phone.replace(/[^+\d]/g, "")}`;
+      link.setAttribute("aria-label", `Call ${profile.name} at ${profile.phone}`);
+    });
 
     const skillsFocus = contactRows.find((item) => item.firstElementChild?.textContent.trim() === "Focus")?.querySelector("p");
     if (skillsFocus) skillsFocus.textContent = profile.skills;
@@ -872,6 +969,9 @@ async function loadPortfolioContent() {
         card.className = "glass-card project-card tilt-card";
         card.dataset.category = project.category;
         card.dataset.details = project.details || "";
+        card.dataset.challenge = project.challenge || "";
+        card.dataset.build = project.build || "";
+        card.dataset.outcome = project.outcome || "";
         card.dataset.liveUrl = project.liveUrl || "";
         card.dataset.projectName = project.title;
         card.dataset.projectTags = project.tags;
@@ -919,6 +1019,18 @@ async function loadPortfolioContent() {
       document.querySelectorAll(".project-card").forEach((card) => {
         if (card.classList.contains("reveal")) card.classList.add("is-visible");
       });
+      filterButtons.forEach((button) => {
+        const category = button.dataset.filter || "all";
+        const count = category === "all" ? content.projects.length : content.projects.filter((project) => project.category === category).length;
+        const label = category === "all" ? "All projects" : category === "api" ? "Backend / API projects" : "Frontend projects";
+        button.dataset.title = label;
+        button.dataset.description = `${count} ${category === "all" ? "project" : `${category} project`}${count === 1 ? "" : "s"} available.`;
+      });
+      const activeFilter = document.querySelector(".filter-button.is-active");
+      if (activeFilter) {
+        if (filterTitle) filterTitle.textContent = activeFilter.dataset.title;
+        if (filterDescription) filterDescription.textContent = activeFilter.dataset.description;
+      }
       updateProjectVisibility();
     }
   } catch (error) {
