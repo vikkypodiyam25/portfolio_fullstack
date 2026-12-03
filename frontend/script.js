@@ -283,12 +283,17 @@ contactForm?.addEventListener("submit", async (event) => {
     const response = await fetch("/api/contact", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: formData.get("name"), email: formData.get("email"), message: formData.get("message") })
+      body: JSON.stringify({
+        name: formData.get("name"),
+        email: formData.get("email"),
+        subject: formData.get("subject"),
+        message: formData.get("message")
+      })
     });
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || "Message could not be sent.");
     contactForm.reset();
-    status.textContent = "Message sent. Thanks for reaching out!";
+    status.textContent = "Message sent to Vikky's inbox. Thanks for reaching out!";
     status.classList.add("is-success");
   } catch (error) {
     status.textContent = error.message || "Message could not be sent. Please try again.";
@@ -835,8 +840,12 @@ async function loadPortfolioContent() {
     document.querySelectorAll('.contact-line a[href^="tel:"]').forEach((link) => {
       link.href = `tel:${profile.phone.replace(/[^+\d]/g, "")}`;
       link.textContent = profile.phone;
+      link.setAttribute("aria-label", `Call ${profile.name} at ${profile.phone}`);
     });
-    document.querySelectorAll('.contact-actions a[href^="tel:"]').forEach((link) => { link.href = `tel:${profile.phone.replace(/[^+\d]/g, "")}`; });
+    document.querySelectorAll('.contact-actions a[href^="tel:"]').forEach((link) => {
+      link.href = `tel:${profile.phone.replace(/[^+\d]/g, "")}`;
+      link.setAttribute("aria-label", `Call ${profile.name} at ${profile.phone}`);
+    });
 
     const contactRows = Array.from(document.querySelectorAll(".contact-line"));
     for (const [label, value] of [["Netlify", profile.netlify], ["GitHub", profile.github], ["LinkedIn", profile.linkedin]]) {

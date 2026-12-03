@@ -626,11 +626,11 @@
           <div class="contact-panel">
             <div class="contact-line">
               <span>Email</span>
-              <a href="mailto:viktypodiyam25@navgurukul.org">viktypodiyam25@navgurukul.org</a>
+              <a href="mailto:vikkypodiyam25@navgurukul.org">vikkypodiyam25@navgurukul.org</a>
             </div>
             <div class="contact-line">
               <span>Phone</span>
-              <a href="tel:+918815191819">+91 8815191819</a>
+              <a href="tel:+918815191819" aria-label="Call Vikky at +91 8815191819">+91 8815191819</a>
             </div>
             <div class="contact-line">
               <span>Netlify</span>
@@ -654,11 +654,13 @@
               <input id="contact-name" name="name" autocomplete="name" maxlength="100" required>
               <label for="contact-email">Your email</label>
               <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+              <label for="contact-subject">Subject (optional)</label>
+              <input id="contact-subject" name="subject" maxlength="200">
               <label for="contact-message">Message</label>
               <textarea id="contact-message" name="message" rows="4" maxlength="5000" required></textarea>
               <div class="contact-actions">
                 <button class="button button-primary send-email" type="submit">Send Message</button>
-                <a class="button button-secondary" href="tel:+918815191819">Call Now</a>
+                <a class="button button-secondary" href="tel:+918815191819" aria-label="Call Vikky at +91 8815191819">Call Now</a>
               </div>
               <p class="contact-form-status" id="contact-form-status" role="status" aria-live="polite"></p>
             </form>

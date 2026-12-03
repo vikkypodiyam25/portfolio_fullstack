@@ -36,7 +36,7 @@ function seedContent() {
       intro: 'Full-Stack Developer with hands-on experience in HTML, CSS, JavaScript, Node.js, Express.js, MongoDB, and API integration. I build responsive frontend interfaces and database-driven backend applications, and I am currently learning React.js.',
       about: 'I am a Full-Stack Developer with hands-on experience building responsive, user-friendly interfaces and database-driven applications. My work includes backend APIs, CRUD operations, authentication flows, and MongoDB data storage.\n\nI completed frontend fundamentals in HTML, CSS, and JavaScript, and studied backend development with Node.js, Express.js, and MongoDB through practical projects. I am currently learning React.js and enjoy solving problems and creating useful digital products.',
       skills: 'HTML5, CSS3, JavaScript, React.js, Node.js, Express.js, MongoDB, Mongoose, REST APIs',
-      email: 'viktypodiyam25@navgurukul.org',
+      email: 'vikkypodiyam25@navgurukul.org',
       phone: '+91 8815191819',
       github: 'https://github.com',
       linkedin: 'https://linkedin.com',
@@ -145,14 +145,18 @@ const server = createServer(async (req, res) => {
 
       if (req.method === 'POST' && url.pathname === '/api/contact') {
         const body = await readBody(req);
+        if (!body || typeof body !== 'object' || Array.isArray(body)) {
+          return json(res, 400, { error: 'Enter your name, a valid email, and a message.' });
+        }
         const name = typeof body.name === 'string' ? body.name.trim() : '';
         const email = typeof body.email === 'string' ? body.email.trim() : '';
+        const subject = typeof body.subject === 'string' ? body.subject.trim() : '';
         const message = typeof body.message === 'string' ? body.message.trim() : '';
-        if (!name || name.length > 100 || !email || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message || message.length > 5000) {
-          return json(res, 400, { error: 'Enter a valid name, email, and message (up to 5,000 characters).' });
+        if (!name || name.length > 100 || /[\r\n]/.test(name) || !email || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || subject.length > 200 || /[\r\n]/.test(subject) || !message || message.length > 5000) {
+          return json(res, 400, { error: 'Enter a valid name and email, an optional subject up to 200 characters, and a message up to 5,000 characters.' });
         }
-        if (!process.env.RESEND_API_KEY || !process.env.EMAIL_FROM) {
-          return json(res, 503, { error: 'Email delivery is not configured yet. Please contact the portfolio owner directly.' });
+        if (!process.env.RESEND_API_KEY || !process.env.EMAIL_FROM || !process.env.CONTACT_EMAIL) {
+          return json(res, 503, { error: 'Email delivery is not configured on this server. Set RESEND_API_KEY, EMAIL_FROM, and CONTACT_EMAIL, then restart or redeploy it.' });
         }
         const ip = req.socket.remoteAddress || 'unknown';
         const now = Date.now();
@@ -161,27 +165,32 @@ const server = createServer(async (req, res) => {
         attempts.push(now);
         contactAttempts.set(ip, attempts);
 
-        const { profile } = await readContent();
         try {
           const delivery = await fetch('https://api.resend.com/emails', {
             method: 'POST',
             headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
             body: JSON.stringify({
               from: process.env.EMAIL_FROM,
-              to: [profile.email],
+              to: [process.env.CONTACT_EMAIL],
               reply_to: email,
-              subject: `Portfolio message from ${name.replace(/[\r\n]/g, ' ')}`,
-              text: `Name: ${name}\nEmail: ${email}\n\n${message}`
+              subject: subject || `Portfolio message from ${name}`,
+              text: `Name: ${name}\nEmail: ${email}\nSubject: ${subject || '(not provided)'}\n\n${message}`
             })
           });
           if (!delivery.ok) {
             const reason = await delivery.text();
             console.error('Contact email delivery failed:', reason);
-            return json(res, 502, { error: 'Email could not be delivered. Please try again later.' });
+            let providerMessage = '';
+            try {
+              const providerError = JSON.parse(reason);
+              providerMessage = typeof providerError.message === 'string' ? providerError.message.slice(0, 400) : '';
+            } catch {}
+            const detail = providerMessage ? ` ${providerMessage}` : '';
+            return json(res, 502, { error: `Email provider rejected the message (HTTP ${delivery.status}).${detail}` });
           }
         } catch (error) {
           console.error('Contact email delivery failed:', error.message);
-          return json(res, 502, { error: 'Email could not be delivered. Please try again later.' });
+          return json(res, 502, { error: 'This server could not connect to the email provider. Check its network connection and try again.' });
         }
         return json(res, 200, { ok: true });
       }

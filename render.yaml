@@ -22,4 +22,6 @@ services:
       - key: RESEND_API_KEY
         sync: false
       - key: EMAIL_FROM
-        sync: false
+        value: Portfolio <onboarding@resend.dev>
+      - key: CONTACT_EMAIL
+        value: vikkypodiyam25@navgurukul.org
